@@ -52,13 +52,10 @@ class Plugin_Test extends WP_UnitTestCase {
 	 * Test that REST API comments endpoint is removed
 	 */
 	public function test_rest_api_comments_endpoint_removed() {
-		$endpoints = array(
-			'comments' => array(),
-			'posts'    => array(),
-		);
-		$filtered  = \SimplyDisableComments\remove_rest_api_endpoints( $endpoints );
-		$this->assertArrayNotHasKey( 'comments', $filtered );
-		$this->assertArrayHasKey( 'posts', $filtered );
+		$routes = rest_get_server()->get_routes();
+		$this->assertArrayNotHasKey( '/wp/v2/comments', $routes );
+		$this->assertArrayNotHasKey( '/wp/v2/comments/(?P<id>[\d]+)', $routes );
+		$this->assertArrayHasKey( '/wp/v2/posts', $routes );
 	}
 
 	/**

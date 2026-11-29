@@ -233,7 +233,8 @@ function disable_xmlrpc( $methods ) {
  * @param array $endpoints Registered endpoints.
  */
 function remove_rest_api_endpoints( $endpoints ) {
-	unset( $endpoints['comments'] );
+	unset( $endpoints['/wp/v2/comments'] );
+	unset( $endpoints['/wp/v2/comments/(?P<id>[\d]+)'] );
 
 	return $endpoints;
 }
