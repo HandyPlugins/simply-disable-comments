@@ -4,7 +4,7 @@ Tags: comments, spam, disable-comments
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://handyplugins.co/donate/
@@ -59,6 +59,12 @@ Yes! It's compatible with both single sites and multisite.
 
 
 == Changelog ==
+
+= 0.3.3 (2026-11-29) =
+* Fix: The comments REST API endpoints were not actually removed, so existing comments could still be listed.
+* Fix: Translatable strings were missing from the .pot file.
+* Dependency updates.
+* Tested with WP 7.2
 
 = 0.3.2 (2026-08-11) =
 * Dependency updates.
