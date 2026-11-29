@@ -17,7 +17,7 @@
     "lint-js": "10up-toolkit lint-js",
     "lint-style": "10up-toolkit lint-style",
     "test": "10up-toolkit test-unit-jest",
-    "make-pot": "wp i18n make-pot . languages/simply-disable-comments.pot --include='includes'",
+    "make-pot": "wp i18n make-pot . languages/simply-disable-comments.pot",
     "build-release": "npm install --production=false && composer install --no-dev -o && npm run build && npm run make-pot",
     "lint-release": "npm install && composer install && npm run lint"
   },
